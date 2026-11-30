@@ -38,6 +38,9 @@ public class SolarViewController : MonoBehaviour
     /// Raised when the player taps a planet in the 3D view (index into PlanetInfo.All).
     public event Action<int> PlanetTapped;
 
+    /// Raised when the player taps the 3D view but not on a planet (used to show/hide the HUD).
+    public event Action EmptyTapped;
+
     // planet registry
     public readonly Transform[] planets = new Transform[PlanetInfo.All.Length];
     readonly Renderer[] planetRenderers = new Renderer[PlanetInfo.All.Length];
@@ -87,7 +90,8 @@ public class SolarViewController : MonoBehaviour
         Renderer best = null; float bestSize = -1;
         foreach (var r in t.GetComponentsInChildren<MeshRenderer>(true))
         {
-            if (r.name.ToLower().Contains("ring")) continue;
+            string n = r.name.ToLower();
+            if (n.Contains("ring") || n.EndsWith("_lod")) continue;
             float s = r.bounds.extents.magnitude;
             if (s > bestSize) { bestSize = s; best = r; }
         }
@@ -278,7 +282,8 @@ public class SolarViewController : MonoBehaviour
         pressing = false;
         if (pressOverUI || dragged || Time.unscaledTime - pressTime > 0.45f) return;
         int idx = PickPlanet(pos);
-        if (idx >= 0 && PlanetTapped != null) PlanetTapped(idx);
+        if (idx >= 0) { if (PlanetTapped != null) PlanetTapped(idx); }
+        else if (EmptyTapped != null) EmptyTapped();
     }
 
     float DpiScale { get { return Screen.dpi > 0 ? Screen.dpi / 160f : 1f; } }
@@ -286,7 +291,7 @@ public class SolarViewController : MonoBehaviour
     void ApplyZoom(float factor)
     {
         if (Focused != null) focusZoom = Mathf.Clamp(focusZoom * factor, 0.4f, 3f);
-        else zoom = Mathf.Clamp(zoom * factor, 0.25f, 4f);
+        else zoom = Mathf.Clamp(zoom * factor, 0.5f, 4f);
     }
 
     /// Nearest visible planet to a screen point (generous radius so small planets are easy to hit).

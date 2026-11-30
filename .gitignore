@@ -17,3 +17,6 @@ build/
 *.sln
 *.apk
 *.aab
+
+# Vuforia license key lives here - keep it out of the public repo
+Assets/Resources/VuforiaConfiguration.asset

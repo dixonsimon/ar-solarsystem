@@ -32,7 +32,7 @@ public class PlanetInfo
             fact = "With almost no atmosphere, Mercury swings from 430 °C in daylight to −180 °C at night." },
 
         new PlanetInfo { key = "Venus", name = "Venus", kind = "Rocky planet", tagline = "The hottest planet, wrapped in thick clouds", accent = C("#E8C27A"), art = "venus",
-            stats = new string[,] { {"Diameter","12,104 km"}, {"From Sun","108.2 M km"}, {"Year","225 days"}, {"Day","243 days (backwards)"}, {"Surface","~465 °C"}, {"Moons","0"} },
+            stats = new string[,] { {"Diameter","12,104 km"}, {"From Sun","108.2 M km"}, {"Year","225 days"}, {"Day","243 days"}, {"Surface","~465 °C"}, {"Moons","0"} },
             fact = "A day on Venus is longer than its year, and it spins backwards, so the Sun rises in the west." },
 
         new PlanetInfo { key = "Earth", name = "Earth", kind = "Rocky planet", tagline = "Our home: the only known world with life", accent = C("#4FA3FF"), art = "earth",

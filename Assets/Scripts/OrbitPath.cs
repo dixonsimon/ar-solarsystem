@@ -97,7 +97,8 @@ public class OrbitPathAuto : MonoBehaviour
         if (cam != null)
         {
             float dist = Vector3.Distance(cam.transform.position, transform.position);
-            ring.widthMultiplier = Mathf.Min(byOrbit, dist * 0.0035f);
+            // never thinner than ~1.5px or thicker than ~3.5px-equivalent, whatever the zoom
+            ring.widthMultiplier = Mathf.Max(dist * 0.0016f, Mathf.Min(byOrbit, dist * 0.0035f));
         }
         else ring.widthMultiplier = byOrbit;
     }
